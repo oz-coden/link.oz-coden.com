@@ -1,10 +1,10 @@
 {
   "links": [
-    {"path":"github","name":"GitHub","label":"oz-coden","url":"https://github.com/oz-coden","color":"violet"},
-    {"path":"x","name":"X","label":"@oz_coden","url":"https://x.com/oz_coden","color":"blue","aliases":["twitter"]},
-    {"path":"atcoder","name":"AtCoder","label":"oz_coden","url":"https://atcoder.jp/users/oz_coden","color":"green"},
-    {"path":"atcoder/template","name":"AtCoder Templates","label":"競技プログラミング用テンプレート","url":"https://github.com/oz-coden/AtCoder-Templates","color":"orange"},
-    {"path":"tools","name":"Tools","label":"ブラウザで使えるツール集","url":"https://tools.oz-coden.com/","color":"blue"}
+    {"path":"github","name":"GitHub","label":"oz-coden","url":"https://github.com/oz-coden","forwardPath":true,"color":"violet"},
+    {"path":"x","name":"X","label":"@oz_coden","url":"https://x.com/oz_coden","forwardPath":true,"color":"blue"},
+    {"path":"atcoder","name":"AtCoder","label":"oz_coden","url":"https://atcoder.jp/users/oz_coden","forwardPath":true,"color":"green"},
+    {"path":"atcoder/template","name":"AtCoder Templates","label":"競技プログラミング用テンプレート","url":"https://github.com/oz-coden/AtCoder-Templates","forwardPath":true,"color":"orange"},
+    {"path":"tools","name":"Tools","label":"ブラウザで使えるツール集","url":"https://tools.oz-coden.com/","forwardPath":true,"color":"blue"}
   ],
   "shortcuts": {}
 }

@@ -7,15 +7,35 @@ test('AtCoder uses a single repository destination',()=>{
   const {rules,rows}=generate(load())
   assert.match(rules,/^\/atcoder\/template https:\/\/github.com\/oz-coden\/AtCoder-Templates 302$/m)
   const repo = 'https://github.com/oz-coden/AtCoder-Templates'
-  assert.deepEqual(rules.trim().split('\n').slice(-3), [
-    '/atcoder/template/ '+repo+' 302',
-    '/atcoder/template/2026_10_17 '+repo+' 302',
-    '/atcoder/template/* '+repo+'/:splat 302'
-  ])
+  const lines=rules.trim().split('\n')
+  assert(lines.includes('/atcoder/template/ '+repo+' 302'))
+  assert(lines.includes('/atcoder/template/2026_10_17 '+repo+' 302'))
+  assert(lines.includes('/atcoder/template/* '+repo+'/:splat 302'))
+  assert(lines.findIndex(l=>l.startsWith('/atcoder/template/* ')) < lines.findIndex(l=>l.startsWith('/atcoder/* ')))
   assert(!rules.includes('/tree/'))
   assert(!rows.includes('/atcoder/template/'))
   assert(!rows.includes('/twitter'))
-  assert.match(rules,/^\/twitter https:\/\/x.com\/oz_coden 302$/m)
+  assert(!rules.includes('/twitter'))
+})
+test('forwarding is opt-in and static rules precede wildcards',()=>{
+  const data=load()
+  data.links.push({path:'other',name:'Test',label:'Test',url:'https://example.org',color:'blue'})
+  const {rules,counts}=generate(data)
+  assert(!rules.includes('/other/*'))
+  const lines=rules.trim().split('\n')
+  assert(lines.slice(0,counts.static).every(line=>!line.includes('*')))
+  for(const {path,url,forwardPath} of data.links) if(forwardPath)
+    assert(lines.includes('/'+path+'/* '+url.replace(/\/$/,'')+'/:splat 302'))
+})
+for(const kind of ['static','dynamic']) test(kind+' redirect limit',()=>{
+  const data=load()
+  const limit=kind==='static'?2000:100
+  const add=i=>kind==='static' ? data.shortcuts['s'+i]='https://example.org/' :
+    data.links.push({...data.links[0],path:'item'+i})
+  for(let i=generate(data).counts[kind];i<limit;i++) add(i)
+  assert.equal(generate(data).counts[kind],limit)
+  add(limit)
+  assert.throws(()=>generate(data),new RegExp('Too many '+kind))
 })
 test('unlisted shortcuts stay out of HTML',()=>{
   const data=load()
@@ -24,7 +44,7 @@ test('unlisted shortcuts stay out of HTML',()=>{
   assert(rules.includes('/r/demo https://example.org/ 302'))
   assert(!rows.includes('demo'))
 })
-for (const path of ['r','r/name','github','twitter','../name','a b','a//b','404']) {
+for (const path of ['r','r/name','github','x','../name','a b','a//b','404']) {
   test('reject path '+path,()=>{
     const data=load()
     data.links.push({...data.links[0],path})
