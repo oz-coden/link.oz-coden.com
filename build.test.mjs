@@ -59,3 +59,15 @@ for(const url of ['http://example.org','https://link.oz-coden.com/github','https
     assert.throws(()=>generate(data))
   })
 }
+
+test('each displayed link uses the common row and an independent copy action',()=>{
+  const data=load()
+  const {rows}=generate(data)
+  assert.equal(rows.match(/class="ui-item link-card"/g).length,data.links.length)
+  for(const {path} of data.links) {
+    assert(rows.includes('href="/'+path+'"'))
+    assert(rows.includes('data-path="/'+path+'"'))
+  }
+  data.links[0].name='<test "label">'
+  assert(!generate(data).rows.includes('<test'))
+})

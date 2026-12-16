@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs'
+import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+import {row,directory} from './vendor/ui/site.mjs'
+import {createHash} from 'node:crypto'
 export function generate({links, shortcuts}) {
   const routes = new Map()
   const prefixes = []
@@ -27,8 +28,7 @@ export function generate({links, shortcuts}) {
       prefixes.push([base, dest.replace(/\/$/,'')])
     }
     assert(['blue','green','orange','violet'].includes(color))
-    return `<li><a href="/${path}" class="${color}"><span><strong>${escape(name)}</strong><small>${escape(label)}</small></span><span aria-hidden="true">↗</span></a>
-      <button hidden data-path="/${path}" aria-label="${escape(name)} の短縮URLをコピー" title="短縮URLをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2"/></svg></button></li>`
+    return row({href:'/'+path,title:name,description:label,group:'/'+path,color,copy:true})
   })
   for (const [key,url] of Object.entries(shortcuts)) route(key,url,true)
   // Existing public bookmarks use /twitter. Keep this exact path only.
@@ -56,12 +56,22 @@ export function generate({links, shortcuts}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {rows,rules,counts}=generate(JSON.parse(readFileSync('links.json','utf8')))
   console.log('Redirects: %d/2000 static, %d/100 dynamic', counts.static, counts.dynamic)
-  const template=readFileSync('page.html','utf8')
-  mkdirSync('dist',{recursive:true})
-  for(const name of ['style.css','theme.js','page.js','LICENSE']) copyFileSync(name,'dist/'+name)
+  rmSync('dist',{recursive:true,force:true})
+  mkdirSync('dist/vendor/ui',{recursive:true})
+  const {hashes}=JSON.parse(readFileSync('shared-ui.json','utf8'))
+  for (const name of ['site.mjs','ui.css','ui.js','LICENSE']) {
+    const file='vendor/ui/'+name
+    assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),hashes[name],file)
+    if (name!=='site.mjs') copyFileSync(file,'dist/'+file)
+  }
+  copyFileSync('LICENSE','dist/LICENSE')
   writeFileSync('dist/_redirects',rules)
-  for(const [file,title,content] of [
-    ['index','Links','<ul>'+rows+'</ul>'],
-    ['404','404','<p>この短縮URLは見つかりませんでした。</p><a href="/">リンク一覧に戻る →</a>']
-  ]) writeFileSync('dist/'+file+'.html',template.replaceAll('{title}',title).replace('{content}',()=>content))
+  const page={site:'link',title:'リンク集',rows,
+    description:'oz-coden のプロフィールや開発プロジェクトへのリンクです。',
+    notice:'行を選ぶとリンク先が開きます。右のボタンで短縮URLをコピーできます。'}
+  for (const missing of [false,true]) {
+    const html=directory({...page,missing}).replace(/vendor\/ui\/(ui\.(?:css|js))/g,
+      (path,name)=>path+'?v='+hashes[name].slice(0,12))
+    writeFileSync('dist/'+(missing?'404':'index')+'.html',html)
+  }
 }

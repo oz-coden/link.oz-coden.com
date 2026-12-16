@@ -21,3 +21,14 @@ links.json の links は表示順に並べます。path は先頭のスラッシ
 ## 配信
 
 Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビルドを `npm run build`、デプロイを `npx wrangler deploy` に設定します。独自ドメインは設定に含まれていません。workers.dev で表示・転送・未知パスの 404 を確認した後に、ドメインを割り当ててください。コピーする URL はプレビューでも https://link.oz-coden.com を使用します。
+
+## 共通デザイン
+
+[Tools の shared/ui](https://github.com/oz-coden/tools.oz-coden.com/tree/main/shared/ui) が正本です。ヘッダー、テーマ選択、見出し、一覧行、フッター、ダイアログと 404 は共通部品から生成します。ビルドも閲覧も Tools サイトの稼働に依存しません。
+
+```sh
+npm run sync:ui -- ../tools.oz-coden.com
+npm run build
+```
+
+更新は Tools 側で行い、上のコマンドで vendor/ui と shared-ui.json をまとめて更新します。ビルド時は配布ファイルの SHA-256 を照合します。配信対象は生成済み HTML とブラウザ用ファイル、ライセンス、転送定義です。
