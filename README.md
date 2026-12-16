@@ -10,6 +10,8 @@ links.json の links は表示順に並べます。path は先頭のスラッシ
 
 ## AtCoder テンプレート
 
+プロフィール配下は `/atcoder/history` のような 1 階層のパスを転送します。テンプレート配下の複数階層を GitHub へ転送できるように、プロフィール側はワイルドカードを使用しません。
+
 `/atcoder/template` はリポジトリのトップへ転送します。旧リンク `/atcoder/template/2026_10_17` だけは例外として同じトップへ転送します。個別のコミットは管理しません。
 
 ほかの後続パスはそのままリポジトリの URL に追加します。例えば `/atcoder/template/issues` は GitHub の Issues へ移動します。ファイルやディレクトリを指定する場合は GitHub の URL と同じく `blob/<ref>/...` または `tree/<ref>/...` を使います。転送先の存在確認は行いません。

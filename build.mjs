@@ -43,7 +43,11 @@ export function generate({links, shortcuts}) {
   const counts = {static: routes.size, dynamic: prefixes.length}
   assert(counts.static <= 2000, 'Too many static redirects')
   assert(counts.dynamic <= 100, 'Too many dynamic redirects')
-  for (const [prefix,dest] of prefixes) routes.set(prefix+'/*', dest+'/:splat')
+  for (const [prefix,dest] of prefixes) {
+    // Avoid overlapping dynamic rules for the profile and the template repository.
+    if (prefix === '/atcoder') routes.set(prefix+'/:page',dest+'/:page')
+    else routes.set(prefix+'/*',dest+'/:splat')
+  }
   const lines = [...routes].map(([key,url])=>key+' '+url+' 302')
   assert(lines.every(line=>line.length<=1000), 'Redirect exceeds 1000 characters')
   return {rows: rows.join('\n'), rules: lines.join('\n')+'\n', counts}

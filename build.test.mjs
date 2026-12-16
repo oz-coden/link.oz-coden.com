@@ -11,7 +11,8 @@ test('AtCoder uses a single repository destination',()=>{
   assert(lines.includes('/atcoder/template/ '+repo+' 302'))
   assert(lines.includes('/atcoder/template/2026_10_17 '+repo+' 302'))
   assert(lines.includes('/atcoder/template/* '+repo+'/:splat 302'))
-  assert(lines.findIndex(l=>l.startsWith('/atcoder/template/* ')) < lines.findIndex(l=>l.startsWith('/atcoder/* ')))
+  assert(!rules.includes('/atcoder/*'))
+  assert(lines.includes('/atcoder/:page https://atcoder.jp/users/oz_coden/:page 302'))
   assert(!rules.includes('/tree/'))
   assert(!rows.includes('/atcoder/template/'))
   assert(!rows.includes('/twitter'))
@@ -24,7 +25,7 @@ test('forwarding is opt-in and static rules precede wildcards',()=>{
   assert(!rules.includes('/other/*'))
   const lines=rules.trim().split('\n')
   assert(lines.slice(0,counts.static).every(line=>!line.includes('*')))
-  for(const {path,url,forwardPath} of data.links) if(forwardPath)
+  for(const {path,url,forwardPath} of data.links) if(forwardPath && path!=='atcoder')
     assert(lines.includes('/'+path+'/* '+url.replace(/\/$/,'')+'/:splat 302'))
 })
 for(const kind of ['static','dynamic']) test(kind+' redirect limit',()=>{
