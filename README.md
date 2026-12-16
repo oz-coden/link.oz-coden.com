@@ -24,7 +24,7 @@ Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビ
 
 ## 共通デザイン
 
-[Tools の shared/ui](https://github.com/oz-coden/tools.oz-coden.com/tree/main/shared/ui) が正本です。ヘッダー、テーマ選択、見出し、一覧行、フッター、ダイアログと 404 は共通部品から生成します。ビルドも閲覧も Tools サイトの稼働に依存しません。
+[Tools の shared/ui](https://github.com/oz-coden/tools.oz-coden.com/tree/main/shared/ui) が正本です。ヘッダー、テーマ選択、見出し、一覧行、フッターと 404 は共通部品から生成します。ゲームと小ネタは [Tools](https://tools.oz-coden.com/errors/) で配信します。リンク集のビルドと表示は Link 単体で完結します。
 
 ```sh
 npm run sync:ui -- ../tools.oz-coden.com
