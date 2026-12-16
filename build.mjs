@@ -29,7 +29,7 @@ export function generate({links, shortcuts}) {
   const repo = routes.get(base)
   assert.equal(repo, 'https://github.com/oz-coden/AtCoder-Templates')
   routes.set(base+'/', repo)
-  routes.set(base+'/20*', repo)
+  routes.set(base+'/2026_10_17', repo)
   routes.set(base+'/*', repo+'/:splat')
   return {rows: rows.join('\n'), rules: [...routes].map(([key,url])=>key+' '+url+' 302\n').join('')}
 }

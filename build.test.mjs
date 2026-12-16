@@ -9,7 +9,7 @@ test('AtCoder uses a single repository destination',()=>{
   const repo = 'https://github.com/oz-coden/AtCoder-Templates'
   assert.deepEqual(rules.trim().split('\n').slice(-3), [
     '/atcoder/template/ '+repo+' 302',
-    '/atcoder/template/20* '+repo+' 302',
+    '/atcoder/template/2026_10_17 '+repo+' 302',
     '/atcoder/template/* '+repo+'/:splat 302'
   ])
   assert(!rules.includes('/tree/'))
