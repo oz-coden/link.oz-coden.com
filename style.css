@@ -1,0 +1,44 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#fcfcfc,#141618);
+  --fg:light-dark(#191c21,#eff1f3);
+  --sub:light-dark(#515963,#b2bac4);
+  --rule:light-dark(#dedfe2,#34383d);
+  --quiet:light-dark(#f0f2f4,#212427);
+  --blue:light-dark(#235fbd,#8fbaff);
+  --green:light-dark(#08755e,#70d2b2);
+  --violet:light-dark(#7450b5,#b69af4);
+  --orange:light-dark(#b4511b,#f8a374)
+}
+
+:root[data-theme=light]{color-scheme:light
+}
+:root[data-theme=dark]{color-scheme:dark
+}
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:640px;margin:auto;padding:0 20px}
+header,footer,li,li a,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:24px 0}
+.brand{font-weight:700;letter-spacing:-.03em;color:var(--fg);font-size:19px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.brand svg{stroke-width:3}
+h1{margin:clamp(24px,6vh,70px) 0 16px;letter-spacing:-.045em;font-size:36px}
+a{color:var(--blue);text-decoration:none}
+button,select{cursor:pointer;color:var(--sub);background:transparent;border:0;font:inherit;padding:8px;border-radius:8px;min-height:44px}
+select,footer{font-size:14px}
+li{border-top:1px solid var(--rule)}
+li:last-child{border-bottom:1px solid var(--rule)}
+ul{list-style:none;padding:0;margin:0}
+li a{flex:1;color:inherit;padding:16px 4px;overflow-wrap:anywhere}
+li a:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;margin-right:6px}
+.violet{--accent:var(--violet)}.orange{--accent:var(--orange)}.green{--accent:var(--green)}.blue{--accent:var(--blue)}
+li a span:first-child{flex:1}
+small,li a span:last-child,footer a{color:var(--sub);display:block}
+button{min-width:44px}
+button svg{vertical-align:middle}
+a:hover strong,footer a:hover{text-decoration:underline}
+button:hover,select:hover,dialog button{background:var(--quiet);color:var(--fg)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+footer{flex-wrap:wrap;margin-bottom:24px}
+output{display:block;min-height:44px;padding:8px 0;font-size:14px;color:var(--green);overflow-wrap:anywhere}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:14px;padding:26px}
+dialog h2{margin:0}dialog::backdrop{background:#10182866}form{text-align:right}

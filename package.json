@@ -1,0 +1,9 @@
+{
+  "name": "oz-coden-link",
+  "private": true,
+  "scripts": {
+    "build": "node --test && node build.mjs",
+    "test": "node --test"
+  },
+  "engines": {"node": ">=22"}
+}
