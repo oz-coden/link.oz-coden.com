@@ -24,6 +24,13 @@ export function generate({links, shortcuts}) {
       <button hidden data-path="/${path}" aria-label="${escape(name)} の短縮URLをコピー" title="短縮URLをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2"/></svg></button></li>`
   })
   for (const [key,url] of Object.entries(shortcuts)) route(key,url,true)
+  // Keep exact matches ahead of wildcard rules. A legacy date is not a GitHub path.
+  const base = '/atcoder/template'
+  const repo = routes.get(base)
+  assert.equal(repo, 'https://github.com/oz-coden/AtCoder-Templates')
+  routes.set(base+'/', repo)
+  routes.set(base+'/20*', repo)
+  routes.set(base+'/*', repo+'/:splat')
   return {rows: rows.join('\n'), rules: [...routes].map(([key,url])=>key+' '+url+' 302\n').join('')}
 }
 

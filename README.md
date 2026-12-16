@@ -6,6 +6,12 @@
 
 links.json の links は表示順に並べます。path は先頭のスラッシュを除いた英小文字・数字・ハイフン・スラッシュのパスです。aliases は同じ転送先を使う追加パスです。shortcuts にキーと HTTPS URL の組を追加すると /r/{key} から転送されます。転送はすべて 302 です。一覧に表示しない短縮 URL も公開情報なので、秘密情報や署名付き URL は登録しないでください。
 
+## AtCoder テンプレート
+
+`/atcoder/template` はリポジトリのトップへ転送します。旧日付リンクをまとめるため、直後が `20` で始まるパスもトップへ転送します（例 `/atcoder/template/2026_10_17`）。個別のコミットは管理しません。
+
+ほかの後続パスはそのままリポジトリの URL に追加します。例えば `/atcoder/template/issues` は GitHub の Issues へ移動します。ファイルやディレクトリを指定する場合は GitHub の URL と同じく `blob/<ref>/...` または `tree/<ref>/...` を使います。転送先の存在確認は行いません。
+
 ## 配信
 
 Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビルドを `npm run build`、デプロイを `npx wrangler deploy` に設定します。独自ドメインは設定に含まれていません。workers.dev で表示・転送・未知パスの 404 を確認した後に、ドメインを割り当ててください。コピーする URL はプレビューでも https://link.oz-coden.com を使用します。

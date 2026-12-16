@@ -6,7 +6,14 @@ const load = () => JSON.parse(readFileSync('links.json','utf8'))
 test('AtCoder uses a single repository destination',()=>{
   const {rules,rows}=generate(load())
   assert.match(rules,/^\/atcoder\/template https:\/\/github.com\/oz-coden\/AtCoder-Templates 302$/m)
-  assert(!rules.includes('/atcoder/template/'))
+  const repo = 'https://github.com/oz-coden/AtCoder-Templates'
+  assert.deepEqual(rules.trim().split('\n').slice(-3), [
+    '/atcoder/template/ '+repo+' 302',
+    '/atcoder/template/20* '+repo+' 302',
+    '/atcoder/template/* '+repo+'/:splat 302'
+  ])
+  assert(!rules.includes('/tree/'))
+  assert(!rows.includes('/atcoder/template/'))
   assert(!rows.includes('/twitter'))
   assert.match(rules,/^\/twitter https:\/\/x.com\/oz_coden 302$/m)
 })
