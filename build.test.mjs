@@ -15,7 +15,7 @@ test('AtCoder uses a single repository destination',()=>{
   assert(!rules.includes('/tree/'))
   assert(!rows.includes('/atcoder/template/'))
   assert(!rows.includes('/twitter'))
-  assert(!rules.includes('/twitter'))
+  assert.deepEqual(lines.filter(line=>line.startsWith('/twitter')), ['/twitter https://x.com/oz_coden 302'])
 })
 test('forwarding is opt-in and static rules precede wildcards',()=>{
   const data=load()
@@ -44,7 +44,7 @@ test('unlisted shortcuts stay out of HTML',()=>{
   assert(rules.includes('/r/demo https://example.org/ 302'))
   assert(!rows.includes('demo'))
 })
-for (const path of ['r','r/name','github','x','../name','a b','a//b','404']) {
+for (const path of ['r','r/name','github','x','twitter','../name','a b','a//b','404']) {
   test('reject path '+path,()=>{
     const data=load()
     data.links.push({...data.links[0],path})

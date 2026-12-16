@@ -31,6 +31,8 @@ export function generate({links, shortcuts}) {
       <button hidden data-path="/${path}" aria-label="${escape(name)} の短縮URLをコピー" title="短縮URLをコピー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2"/></svg></button></li>`
   })
   for (const [key,url] of Object.entries(shortcuts)) route(key,url,true)
+  // Existing public bookmarks use /twitter. Keep this exact path only.
+  route('twitter', routes.get('/x'))
   // Keep exact matches ahead of wildcard rules. A legacy date is not a GitHub path.
   const base = '/atcoder/template'
   const repo = routes.get(base)
