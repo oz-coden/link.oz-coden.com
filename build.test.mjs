@@ -76,8 +76,8 @@ test('directory and missing pages link to the shared games site',async()=>{
   const {directory}=await import('./vendor/ui/site.mjs')
   for (const missing of [false,true]){
     const html=directory({site:'link',title:'Link',description:'リンク集',rows:'',missing})
-    assert(html.includes('href="https://tools.oz-coden.com/errors/"'))
-    assert.equal(html.includes('href="https://tools.oz-coden.com/errors/404/"'),missing)
+    assert(html.includes('href="https://play.oz-coden.com/errors/"'))
+    assert.equal(html.includes('href="https://play.oz-coden.com/errors/404/"'),missing)
     assert(!html.includes('id="freezer"'))
   }
 })
