@@ -24,11 +24,15 @@ Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビ
 
 ## 共通デザイン
 
-[Tools の shared/ui](https://github.com/oz-coden/tools.oz-coden.com/tree/main/shared/ui) が正本です。ヘッダー、テーマ選択、見出し、一覧行、フッターと 404 は共通部品から生成します。ゲームと小ネタは [Play](https://play.oz-coden.com/errors/) で配信します。リンク集のビルドと表示は Link 単体で完結します。
+oz-coden.com の `shared/ui/` が正本です。ヘッダー、テーマ選択、見出し、一覧行、フッターと 404 は共通部品から生成します。ゲームと小ネタは [Play](https://play.oz-coden.com/errors/) で配信します。リンク集のビルドと表示は Link 単体で完結します。
 
 ```sh
-npm run sync:ui -- ../tools.oz-coden.com
+npm run sync:ui -- ../oz-coden.com
 npm run build
 ```
 
-更新は Tools 側で行い、上のコマンドで vendor/ui と shared-ui.json をまとめて更新します。ビルド時は配布ファイルの SHA-256 を照合します。配信対象は生成済み HTML とブラウザ用ファイル、ライセンス、転送定義です。
+更新は oz-coden.com 側で行い、上のコマンドで vendor/ui と shared-ui.json をまとめて更新します。ビルド時は配布ファイルの SHA-256 を照合します。配信対象は生成済み HTML とブラウザ用ファイル、転送定義です。
+
+## 利用条件
+
+共通 UI を含め、このリポジトリの自作部分には再利用ライセンスを付与していません。第三者の著作物には各権利者の利用条件が適用されます。
