@@ -55,6 +55,9 @@ export function generate({links, shortcuts}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {rows,rules,counts}=generate(JSON.parse(readFileSync('links.json','utf8')))
+  const decoys = readFileSync('decoys.txt','utf8')
+  counts.dynamic += decoys.trim().split('\n').length
+  assert(counts.dynamic <= 100, 'Too many dynamic redirects including decoys')
   console.log('Redirects: %d/2000 static, %d/100 dynamic', counts.static, counts.dynamic)
   rmSync('dist',{recursive:true,force:true})
   mkdirSync('dist/vendor/ui',{recursive:true})
@@ -64,7 +67,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),hashes[name],file)
     if (name!=='site.mjs') copyFileSync(file,'dist/'+file)
   }
-  writeFileSync('dist/_redirects',rules)
+  writeFileSync('dist/_redirects',rules + decoys)
   const page={site:'link',title:'リンク集',rows,
     description:'oz-coden のプロフィールや開発プロジェクトへのリンクです。',
     notice:'行を選ぶとリンク先が開きます。右のボタンで短縮URLをコピーできます。'}
