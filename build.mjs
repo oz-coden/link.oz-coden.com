@@ -62,10 +62,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   rmSync('dist',{recursive:true,force:true})
   mkdirSync('dist/vendor/ui',{recursive:true})
   const {hashes}=JSON.parse(readFileSync('shared-ui.json','utf8'))
-  for (const name of ['site.mjs','ui.css','ui.js']) {
+  for (const name of ['site.mjs','menus.mjs','ui.css','ui.js']) {
     const file='vendor/ui/'+name
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),hashes[name],file)
-    if (name!=='site.mjs') copyFileSync(file,'dist/'+file)
+    if (!name.endsWith('.mjs')) copyFileSync(file,'dist/'+file)
   }
   writeFileSync('dist/_redirects',rules + decoys)
   const page={site:'link',title:'リンク集',rows,
