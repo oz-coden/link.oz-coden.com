@@ -4,9 +4,24 @@
 
 ## リンクの編集
 
-links.json の公開リンクを変更したら、oz-coden.com のサイト横断検索も更新してください。
+[links.json](links.json) でリンクを管理します。用途に応じて次のどちらかに追加します。
 
-links.json の links は表示順に並べます。path は先頭のスラッシュを除いた英小文字・数字・ハイフン・スラッシュのパスです。forwardPath を true にすると、末尾のスラッシュ付き URL と後続パスも転送します。完全一致を先に、続いて長い接頭辞から順にワイルドカードを生成します。shortcuts にキーと HTTPS URL の組を追加すると /r/{key} から転送されます。転送はすべて 302 です。一覧に表示しない短縮 URL も公開情報なので、秘密情報や署名付き URL は登録しないでください。
+| 用途 | 編集先 | 確認する URL |
+| --- | --- | --- |
+| 一覧に名前と説明を載せる | `links` 配列 | `/<path>` とトップの一覧 |
+| 短縮 URL だけを発行する | `shortcuts` オブジェクト | `/r/<key>` |
+
+たとえば次の要素を既存の `links` 配列に追加します。`path` と宛先は実際のものに置き換えてください。
+
+```json
+{"path":"guide","name":"Guide","label":"ガイド","labelEn":"Guide","url":"https://example.org/guide/","color":"blue"}
+```
+
+色は `blue`、`green`、`orange`、`violet` から選びます。英語の表記には `nameEn` と `labelEn` が使えます。転送専用の例は `"guide": "https://example.org/guide/"` です。`shortcuts` の中に追加します。公開用の先頭要素 `r` は短縮 URL 用に予約しています。
+
+`npm run build` で検査して `dist/_redirects` の該当行を確認します。単純なローカルのファイル配信では転送規則は実行されません。公開後は実際の URL に `curl -I` を実行し、`302` と `Location` を確認します。`links` を変更したときは管理者がメインサイトの検索とメニューを同期します。`shortcuts` は検索に含まれません。
+
+`links` は表示順に並べます。`path` は先頭のスラッシュを除いた英小文字・数字・ハイフン・スラッシュのパスです。`forwardPath` を `true` にすると、末尾のスラッシュ付き URL と後続パスも転送します。完全一致を先に、続いて長い接頭辞から順にワイルドカードを生成します。shortcuts にキーと HTTPS URL の組を追加すると /r/{key} から転送されます。転送はすべて 302 です。一覧に表示しない短縮 URL も公開情報なので、秘密情報や署名付き URL は登録しないでください。
 
 既存の短縮 URL `/twitter` は完全一致で `/x` と同じ宛先へ転送します。投稿などの後続パスには `/x/status/...` を使います。
 
@@ -22,7 +37,7 @@ links.json の links は表示順に並べます。path は先頭のスラッシ
 
 ## 配信
 
-Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビルドを `npm run build`、デプロイを `npx wrangler deploy` に設定します。独自ドメインは設定に含まれていません。workers.dev で表示・転送・未知パスの 404 を確認した後に、ドメインを割り当ててください。コピーする URL はプレビューでも https://link.oz-coden.com を使用します。
+Workers Builds で main を選び、プロジェクト名を oz-coden-link、ビルドを `npm run build`、デプロイを `npx wrangler deploy` に設定します。独自ドメインは設定に含まれていません。配信先で一覧・転送・未知パスの 404 を確認してください。コピーする URL はプレビューでも https://link.oz-coden.com を使用します。
 
 ## 共通デザイン
 
